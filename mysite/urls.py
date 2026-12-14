@@ -16,7 +16,7 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import include, path
-
+# The urlpatterns list routes URLs to views. For more information please see:
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('polls/', include('polls.urls')),
