@@ -11,10 +11,13 @@ https://docs.djangoproject.com/en/6.1/ref/settings/
 """
 
 from pathlib import Path
-
+import os
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
+
+os.environ.setdefault("PGSERVICEFILE", str(BASE_DIR / ".my_pg_service"))
+os.environ.setdefault("PGPASSFILE", str(BASE_DIR / ".my_pgpass"))
 
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/
@@ -78,7 +81,7 @@ DATABASES = {
         'ENGINE': 'django.db.backends.postgresql',
         'OPTIONS': {
             'service': "my_service",
-            'passfile': ".my_pgpass",
+            'passfile': str(BASE_DIR / ".my_pgpass"),
         },
     }
 }
