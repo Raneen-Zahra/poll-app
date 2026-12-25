@@ -16,8 +16,6 @@ import os
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 
-os.environ.setdefault("PGSERVICEFILE", str(BASE_DIR / ".my_pg_service"))
-os.environ.setdefault("PGPASSFILE", str(BASE_DIR / ".my_pgpass"))
 
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/
@@ -57,14 +55,14 @@ ROOT_URLCONF = 'mysite.urls'
 
 TEMPLATES = [
     {
-        'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [],
-        'APP_DIRS': True,
-        'OPTIONS': {
-            'context_processors': [
-                'django.template.context_processors.request',
-                'django.contrib.auth.context_processors.auth',
-                'django.contrib.messages.context_processors.messages',
+        "BACKEND": "django.template.backends.django.DjangoTemplates",
+        "DIRS": [BASE_DIR / "templates"],
+        "APP_DIRS": True,
+        "OPTIONS": {
+            "context_processors": [
+                "django.template.context_processors.request",
+                "django.contrib.auth.context_processors.auth",
+                "django.contrib.messages.context_processors.messages",
             ],
         },
     },
@@ -79,9 +77,10 @@ WSGI_APPLICATION = 'mysite.wsgi.application'
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.postgresql',
+        'NAME': 'polls_db',
         'OPTIONS': {
             'service': "my_service",
-            'passfile': str(BASE_DIR / ".my_pgpass"),
+            'passfile': ".my_pgpass", #str(BASE_DIR / )
         },
     }
 }
